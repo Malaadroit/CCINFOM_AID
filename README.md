@@ -1,4 +1,4 @@
-How to run:
+How to run (DONT DO THIS YET, DB IS NOT FINALIZED.):
 
 1) Go to this directory (CCINFOM_App)
    
