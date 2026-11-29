@@ -31,10 +31,13 @@ public class CRUDSection {
 				member.CreateRecord(conn, chosenTable);
 				break;
 			case READ:
-				member.ReadSearchRecord(conn, chosenTable);
+				member.ReadRecord(conn, chosenTable);
 				break;
 			case UPDATE:
 				member.UpdateRecord(conn, chosenTable);
+				break;
+			case SEARCH:
+				member.SearchRecord(conn, chosenTable);
 				break;
 			case DELETE:
 				member.DeleteRecord(conn, chosenTable);
