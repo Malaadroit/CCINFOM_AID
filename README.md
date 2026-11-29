@@ -5,7 +5,7 @@ How to run:
 2) Go to the main package, select app
    <img width="352" height="412" alt="image" src="https://github.com/user-attachments/assets/cbe1975e-de52-46a6-b13d-3664cb954cbd" />
 
-3) Change username and password to your MYSQL's username and password, this will be the key component in being able to connect to your db (this is why you needed to downloaded both database files in 1) )
+3) Change username and password to your MYSQL's username and password, this will be the key component in being able to connect to your db
    <img width="392" height="67" alt="image" src="https://github.com/user-attachments/assets/578e96d6-efa8-40af-a417-a1019c7eab31" />
 
 4) Go to the general directory of the application
