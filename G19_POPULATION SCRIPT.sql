@@ -6,6 +6,8 @@
 -- ------------------------------------------------------------
 -- 1) items_categories  (parent of items.category)
 -- ------------------------------------------------------------
+
+use g19_aidreq;
 INSERT INTO items_categories (category, categoryspec) VALUES
 ('FoodPack',  'Ready-to-eat and dry food goods distributed as packs or cartons, such as rice, canned fish and instant noodles.'),
 ('Hygiene',   'Personal care and sanitation goods, including soap, sanitary products and complete hygiene kits.'),
@@ -13,86 +15,51 @@ INSERT INTO items_categories (category, categoryspec) VALUES
 ('Clothing',  'Wearable items for adults and children, including shirts, clothing sets and footwear.'),
 ('Household', 'General household supplies such as water containers, kitchen kits and lighting equipment.');
 
--- ------------------------------------------------------------
--- items and items_units reference each other:
---   items_units.itemcode        -> items.itemcode
---   items.active_unit_entry     -> items_units.entry_no
--- Neither table can be loaded first with checks on, so FK checks
--- are switched off for the load and back on afterwards.
--- ------------------------------------------------------------
 SET FOREIGN_KEY_CHECKS = 0;
-
--- ------------------------------------------------------------
--- 2) items
---    active_unit_entry = the entry_no (in items_units) that is
---    currently in effect for the item.
--- ------------------------------------------------------------
-INSERT INTO items (itemcode, itemname, category, itemstat, regdate, active_unit_entry) VALUES
+INSERT INTO items (itemcode, itemname, category, itemstat, regdate, unit) VALUES
 -- FoodPack
-('IT-001', 'Family Food Pack',       'FoodPack',  'Active',       '2024-01-15', 2),
-('IT-002', 'Canned Sardines',        'FoodPack',  'Active',       '2024-01-15', 1),
-('IT-003', 'Instant Noodles',        'FoodPack',  'Discontinued', '2023-06-10', 2),
+('IT-001', 'Family Food Pack',       'FoodPack',  'Active',       '2024-01-15', 'Pack'),
+('IT-002', 'Canned Sardines',        'FoodPack',  'Active',       '2024-01-15', 'Pack'),
+('IT-003', 'Instant Noodles',        'FoodPack',  'Discontinued', '2023-06-10', 'Carton'),
 -- Hygiene
-('IT-004', 'Hygiene Kit',            'Hygiene',   'Active',       '2024-02-01', 1),
-('IT-005', 'Bath Soap',              'Hygiene',   'Active',       '2024-02-01', 1),
-('IT-006', 'Sanitary Napkins',       'Hygiene',   'Active',       '2024-03-12', 2),
+('IT-004', 'Hygiene Kit',            'Hygiene',   'Active',       '2024-02-01', 'Kit'),
+('IT-005', 'Bath Soap',              'Hygiene',   'Active',       '2024-02-01', 'Piece,Carton'),
+('IT-006', 'Sanitary Napkins',       'Hygiene',   'Active',       '2024-03-12', 'Pack'),
 -- Bedding
-('IT-007', 'Sleeping Mat',           'Bedding',   'Active',       '2023-09-20', 1),
-('IT-008', 'Blanket',                'Bedding',   'Active',       '2023-09-20', 2),
-('IT-009', 'Mosquito Net',           'Bedding',   'Discontinued', '2022-11-05', 1),
+('IT-007', 'Sleeping Mat',           'Bedding',   'Active',       '2023-09-20', 'Pack'),
+('IT-008', 'Blanket',                'Bedding',   'Active',       '2023-09-20', 'Piece'),
+('IT-009', 'Mosquito Net',           'Bedding',   'Discontinued', '2022-11-05', 'Piece'),
 -- Clothing
-('IT-010', 'Adult T-Shirt',          'Clothing',  'Active',       '2024-04-08', 1),
-('IT-011', 'Children Clothing Set',  'Clothing',  'Active',       '2024-04-08', 1),
-('IT-012', 'Rubber Slippers',        'Clothing',  'Discontinued', '2022-08-17', 1),
+('IT-010', 'Adult T-Shirt',          'Clothing',  'Active',       '2024-04-08', 'Pack'),
+('IT-011', 'Children Clothing Set',  'Clothing',  'Active',       '2024-04-08', 'Set'),
+('IT-012', 'Rubber Slippers',        'Clothing',  'Discontinued', '2022-08-17', 'Set'),
 -- Household
-('IT-013', 'Water Container',        'Household', 'Active',       '2023-12-02', 1),
-('IT-014', 'Kitchen Kit',            'Household', 'Active',       '2024-05-21', 1),
-('IT-015', 'Solar Lantern',          'Household', 'Active',       '2024-05-21', 2);
+('IT-013', 'Water Container',        'Household', 'Active',       '2023-12-02', 'Piece'),
+('IT-014', 'Kitchen Kit',            'Household', 'Active',       '2024-05-21', 'Kit'),
+('IT-015', 'Solar Lantern',          'Household', 'Active',       '2024-05-21', 'Piece');
 
--- ------------------------------------------------------------
--- 3) items_units
---    entry_no is given explicitly (1, 2, ... per itemcode) so that
---    items.active_unit_entry above is guaranteed to line up.
---    unit is a SET, so multiple values are written as 'Piece,Carton'.
--- ------------------------------------------------------------
-INSERT INTO items_units (itemcode, packspec, unit) VALUES
--- IT-001 Family Food Pack (2 entries, entry 2 is active)
-('IT-001',  'Basic family pack: 3 kg rice, 4 cans sardines, 4 pouches instant noodles', 'Pack'),
-('IT-001',  'Standard family pack: 5 kg rice, 6 cans sardines, 6 pouches instant noodles, 2 cans corned beef', 'Pack'),
--- IT-002 Canned Sardines
-('IT-002',  '155 g can in tomato sauce, 24 cans per carton', 'Carton'),
--- IT-003 Instant Noodles (discontinued, entry 2 was the last spec)
-('IT-003',  '55 g pouch, 30 pouches per carton', 'Carton'),
-('IT-003',  '60 g pouch, 24 pouches per carton', 'Carton'),
--- IT-004 Hygiene Kit
-('IT-004',  'Bath soap, toothbrush, toothpaste, shampoo sachets, hand towel, packed in a resealable bag', 'Kit'),
--- IT-005 Bath Soap
-('IT-005',  '90 g bar, individually wrapped, 72 bars per carton', 'Piece,Carton'),
--- IT-006 Sanitary Napkins (2 entries, entry 2 is active)
-('IT-006',  '8-piece pack, regular absorbency', 'Pack'),
-('IT-006', '10-piece pack, overnight absorbency with wings', 'Pack'),
--- IT-007 Sleeping Mat
-('IT-007',  'Woven mat, 180 x 60 cm, rolled and tied', 'Piece'),
--- IT-008 Blanket (2 entries, entry 2 is active)
-('IT-008',  'Fleece blanket, 150 x 200 cm, 250 gsm', 'Piece'),
-('IT-008',  'Fleece blanket, 150 x 200 cm, 300 gsm, vacuum packed', 'Piece'),
--- IT-009 Mosquito Net
-('IT-009',  'Single-bed size, insecticide-treated, with hanging cords', 'Piece'),
--- IT-010 Adult T-Shirt
-('IT-010',  'Cotton crew neck, assorted sizes M to XL, 10 pieces per pack', 'Pack'),
+
+INSERT INTO units_description (itemcode, packspec) VALUES
+('IT-001',  'Basic family pack: 3 kg rice, 4 cans sardines, 4 pouches instant noodles'),
+('IT-002',  '155 g can in tomato sauce, 24 cans per carton'),
+('IT-003',  '55 g pouch, 30 pouches per carton'),
+('IT-004',  'Bath soap, toothbrush, toothpaste, shampoo sachets, hand towel, packed in a resealable bag'),
+('IT-005',  '90 g bar, individually wrapped, 72 bars per carton'),
+('IT-006',  '8-piece pack, regular absorbency'),
+('IT-007',  'Woven mat, 180 x 60 cm, rolled and tied'),
+('IT-008',  'Fleece blanket, 150 x 200 cm, 250 gsm'),
+('IT-009',  'Single-bed size, insecticide-treated, with hanging cords'),
+('IT-010',  'Cotton crew neck, assorted sizes M to XL, 10 pieces per pack'),
 -- IT-011 Children Clothing Set
-('IT-011',  'Shirt and shorts, cotton, for ages 4 to 8', 'Set'),
+('IT-011',  'Shirt and shorts, cotton, for ages 4 to 8'),
 -- IT-012 Rubber Slippers
-('IT-012',  'One pair, assorted adult sizes', 'Set'),
+('IT-012',  'One pair, assorted adult sizes'),
 -- IT-013 Water Container
-('IT-013',  '10 L collapsible jerry can with screw cap and spout', 'Piece'),
+('IT-013',  '10 L collapsible jerry can with screw cap and spout'),
 -- IT-014 Kitchen Kit
-('IT-014',  '1 pot, 1 ladle, 4 plates, 4 spoons and 4 forks', 'Kit'),
--- IT-015 Solar Lantern (2 entries, entry 2 is active)
-('IT-015',  'Rechargeable LED lantern with solar panel', 'Piece'),
-('IT-015',  'Rechargeable LED lantern, 8-hour battery, solar panel and USB charging output', 'Piece');
-
-SET FOREIGN_KEY_CHECKS = 1;
+('IT-014',  '1 pot, 1 ladle, 4 plates, 4 spoons and 4 forks'),
+-- IT-015 Solar Lantern 
+('IT-015',  'Rechargeable LED lantern with solar panel');
 
 
 -- ============================================================
