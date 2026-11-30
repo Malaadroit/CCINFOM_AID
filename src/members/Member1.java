@@ -20,7 +20,7 @@ public class Member1 extends Member{
 	}
 
 	@Override
-	public void ReadSearchRecord(Connection conn, int chosenTable) {
+	public void ReadRecord(Connection conn, int chosenTable) {
 		// TODO Auto-generated method stub
 		
 	}
@@ -39,6 +39,11 @@ public class Member1 extends Member{
 
 	@Override
 	public void MySQLReport(Connection conn) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void SearchRecord(Connection conn, int chosenTable) {
 		// TODO Auto-generated method stub
 		
 	}
