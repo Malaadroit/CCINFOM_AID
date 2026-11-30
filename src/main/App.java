@@ -37,7 +37,7 @@ public class App {
 	
 	public static void main(String[] args) {
 		String user = "root";
-		String pw = "@Daletheman20";
+		String pw = "SQLis@w3s0m3";
 		
 		
 		
