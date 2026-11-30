@@ -1,0 +1,12 @@
+C:\Users\csipc\Downloads\CCINFOM_AID\src\appsections\CRUDSection.java
+C:\Users\csipc\Downloads\CCINFOM_AID\src\appsections\Menu.java
+C:\Users\csipc\Downloads\CCINFOM_AID\src\appsections\ReportSection.java
+C:\Users\csipc\Downloads\CCINFOM_AID\src\enumerations\MEMBERSINDEX.java
+C:\Users\csipc\Downloads\CCINFOM_AID\src\enumerations\MODES.java
+C:\Users\csipc\Downloads\CCINFOM_AID\src\main\App.java
+C:\Users\csipc\Downloads\CCINFOM_AID\src\main\Helpers.java
+C:\Users\csipc\Downloads\CCINFOM_AID\src\members\Member.java
+C:\Users\csipc\Downloads\CCINFOM_AID\src\members\Member1.java
+C:\Users\csipc\Downloads\CCINFOM_AID\src\members\Member2.java
+C:\Users\csipc\Downloads\CCINFOM_AID\src\members\Member3.java
+C:\Users\csipc\Downloads\CCINFOM_AID\src\members\Member4.java
