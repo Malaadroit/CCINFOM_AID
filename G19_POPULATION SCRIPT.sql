@@ -8,58 +8,30 @@
 -- ------------------------------------------------------------
 
 use g19_aidreq;
-INSERT INTO items_categories (category, categoryspec) VALUES
-('FoodPack',  'Ready-to-eat and dry food goods distributed as packs or cartons, such as rice, canned fish and instant noodles.'),
-('Hygiene',   'Personal care and sanitation goods, including soap, sanitary products and complete hygiene kits.'),
-('Bedding',   'Sleeping essentials such as mats, blankets and mosquito nets used for rest and protection.'),
-('Clothing',  'Wearable items for adults and children, including shirts, clothing sets and footwear.'),
-('Household', 'General household supplies such as water containers, kitchen kits and lighting equipment.');
 
 SET FOREIGN_KEY_CHECKS = 0;
-INSERT INTO items (itemcode, itemname, category, itemstat, regdate, unit) VALUES
+INSERT INTO items (itemcode, itemname, category, itemstat, regdate, unit, packspec) VALUES
 -- FoodPack
-('IT-001', 'Family Food Pack',       'FoodPack',  'Active',       '2024-01-15', 'Pack'),
-('IT-002', 'Canned Sardines',        'FoodPack',  'Active',       '2024-01-15', 'Pack'),
-('IT-003', 'Instant Noodles',        'FoodPack',  'Discontinued', '2023-06-10', 'Carton'),
+('IT-001', 'Family Food Pack',       'FoodPack',  'Active',       '2024-01-15', 'Pack', 'Basic family pack: 3 kg rice, 4 cans sardines, 4 pouches instant noodles'),
+('IT-002', 'Canned Sardines',        'FoodPack',  'Active',       '2024-01-15', 'Pack', '24 cans in one pack.'),
+('IT-003', 'Instant Noodles',        'FoodPack',  'Discontinued', '2023-06-10', 'Carton',  '55 g pouch, 30 pouches per carton'),
 -- Hygiene
-('IT-004', 'Hygiene Kit',            'Hygiene',   'Active',       '2024-02-01', 'Kit'),
-('IT-005', 'Bath Soap',              'Hygiene',   'Active',       '2024-02-01', 'Piece,Carton'),
-('IT-006', 'Sanitary Napkins',       'Hygiene',   'Active',       '2024-03-12', 'Pack'),
+('IT-004', 'Hygiene Kit',            'Hygiene',   'Active',       '2024-02-01', 'Kit', 'Bath soap, toothbrush, toothpaste, shampoo sachets, hand towel, packed in a resealable bag'),
+('IT-005', 'Bath Soap',              'Hygiene',   'Active',       '2024-02-01', 'Piece', '90 g bar, individually wrapped'),
+('IT-006', 'Sanitary Napkins',       'Hygiene',   'Active',       '2024-03-12', 'Pack', '8-piece pack, regular absorbency'),
 -- Bedding
-('IT-007', 'Sleeping Mat',           'Bedding',   'Active',       '2023-09-20', 'Pack'),
-('IT-008', 'Blanket',                'Bedding',   'Active',       '2023-09-20', 'Piece'),
-('IT-009', 'Mosquito Net',           'Bedding',   'Discontinued', '2022-11-05', 'Piece'),
+('IT-007', 'Sleeping Mat',           'Bedding',   'Active',       '2023-09-20', 'Pack', 'Woven mat, 180 x 60 cm, rolled and tied'),
+('IT-008', 'Blanket',                'Bedding',   'Active',       '2023-09-20', 'Piece', 'Fleece blanket, 150 x 200 cm, 250 gsm'),
+('IT-009', 'Mosquito Net',           'Bedding',   'Discontinued', '2022-11-05', 'Piece', 'Single-bed size, insecticide-treated, with hanging cords'),
 -- Clothing
-('IT-010', 'Adult T-Shirt',          'Clothing',  'Active',       '2024-04-08', 'Pack'),
-('IT-011', 'Children Clothing Set',  'Clothing',  'Active',       '2024-04-08', 'Set'),
-('IT-012', 'Rubber Slippers',        'Clothing',  'Discontinued', '2022-08-17', 'Set'),
+('IT-010', 'Adult T-Shirt',          'Clothing',  'Active',       '2024-04-08', 'Pack', 'Cotton crew neck, assorted sizes M to XL'),
+('IT-011', 'Children Clothing Set',  'Clothing',  'Active',       '2024-04-08', 'Set', 'Shirt and shorts, cotton, for ages 4 to 8'),
+('IT-012', 'Rubber Slippers',        'Clothing',  'Discontinued', '2022-08-17', 'Set', 'One pair, assorted adult sizes'),
 -- Household
-('IT-013', 'Water Container',        'Household', 'Active',       '2023-12-02', 'Piece'),
-('IT-014', 'Kitchen Kit',            'Household', 'Active',       '2024-05-21', 'Kit'),
-('IT-015', 'Solar Lantern',          'Household', 'Active',       '2024-05-21', 'Piece');
+('IT-013', 'Water Container',        'Household', 'Active',       '2023-12-02', 'Piece', '10 L collapsible jerry can with screw cap and spout'),
+('IT-014', 'Kitchen Kit',            'Household', 'Active',       '2024-05-21', 'Kit', '1 pot, 1 ladle, 4 plates, 4 spoons and 4 forks'),
+('IT-015', 'Solar Lantern',          'Household', 'Active',       '2024-05-21', 'Piece', 'Rechargeable LED lantern with solar panel');
 
-
-INSERT INTO units_description (itemcode, packspec) VALUES
-('IT-001',  'Basic family pack: 3 kg rice, 4 cans sardines, 4 pouches instant noodles'),
-('IT-002',  '155 g can in tomato sauce, 24 cans per carton'),
-('IT-003',  '55 g pouch, 30 pouches per carton'),
-('IT-004',  'Bath soap, toothbrush, toothpaste, shampoo sachets, hand towel, packed in a resealable bag'),
-('IT-005',  '90 g bar, individually wrapped, 72 bars per carton'),
-('IT-006',  '8-piece pack, regular absorbency'),
-('IT-007',  'Woven mat, 180 x 60 cm, rolled and tied'),
-('IT-008',  'Fleece blanket, 150 x 200 cm, 250 gsm'),
-('IT-009',  'Single-bed size, insecticide-treated, with hanging cords'),
-('IT-010',  'Cotton crew neck, assorted sizes M to XL, 10 pieces per pack'),
--- IT-011 Children Clothing Set
-('IT-011',  'Shirt and shorts, cotton, for ages 4 to 8'),
--- IT-012 Rubber Slippers
-('IT-012',  'One pair, assorted adult sizes'),
--- IT-013 Water Container
-('IT-013',  '10 L collapsible jerry can with screw cap and spout'),
--- IT-014 Kitchen Kit
-('IT-014',  '1 pot, 1 ladle, 4 plates, 4 spoons and 4 forks'),
--- IT-015 Solar Lantern 
-('IT-015',  'Rechargeable LED lantern with solar panel');
 
 
 -- ============================================================
