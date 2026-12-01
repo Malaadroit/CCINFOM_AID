@@ -108,8 +108,9 @@ public class Member2 extends Member{
 		
 		String finalStatement = line1 + line2 + line3;
 		
-		
+		Scanner sc = new Scanner(System.in);
 		try {
+			Helpers.TitleScreen();
 			PreparedStatement statement = conn.prepareStatement(finalStatement);
 			ResultSet result = statement.executeQuery();
 			while(result.next())
@@ -126,10 +127,18 @@ public class Member2 extends Member{
 				
 				displayItem(code, name, category, itemState, unit, date, unitDesc);
 			}
+			
+			Helpers.Bar();
+			System.out.println("Press enter to go back: ");
+			sc.nextLine();
+			
+			
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+		
+		
 	}
 
 	@Override
@@ -350,8 +359,57 @@ public class Member2 extends Member{
 	@Override
 	public void MySQLReport(Connection conn) {
 		// TODO Auto-generated method stub
+		String line1 = "SELECT		i.itemcode, i.itemname, i.unit, ";
+		String line2 = "			SUM(rl.reqqty) AS requestedTotal, SUM(rl.apprqty) AS approvedTotal, COUNT(DISTINCT r.req_no) ";
+		String line3 = "FROM 		items i 	JOIN	requestlines rl ";
+		String line4 = "						ON 		i.itemcode = rl.itemcode ";
+		String line5 = "						JOIN 	requests r ";
+		String line6 = "						ON 		rl.req_no = r.req_no ";
+		String line7 = "WHERE		r.decided 	IS NOT NULL ";
+		String line8 = "AND			r.reqstat = ? ";
+		String line9 = "AND 		rl.linestat = ? ";
+		String line10 ="GROUP BY 	i.itemcode ";
+		String line11 ="ORDER BY	approvedTotal DESC, i.itemcode ASC;";
 		
-	}
+		String finalstatement = line1+line2+line3+line4+line5+line6+line7+line8+line9+line10+line11;
+		Scanner sc = new Scanner(System.in);
+		try {
+			String itemcode = null;
+			String itemname = null;
+			String unit = null;
+			String reqqty = null;
+			String apprqty = null;
+			String countDistReq = null;
+			PreparedStatement report = conn.prepareStatement(finalstatement);
+			report.setString(1, "Approved");
+			report.setString(2, "Approved");
+			ResultSet result = report.executeQuery();
+			Helpers.TitleScreen();
+			System.out.println("Report 2: Approved Aid Quantities by Item");
+			while(result.next())
+			{
+				itemcode = result.getString("itemcode");
+				itemname = result.getString("itemname");
+				unit = result.getString("unit");
+				reqqty = result.getString("requestedTotal");
+				apprqty = result.getString("approvedTotal");
+				countDistReq = result.getString("COUNT(DISTINCT r.req_no)");
+				
+				System.out.println("\nItem Code: " + itemcode);
+				System.out.println("Item Name: " + itemname);
+				System.out.println("Item Unit: " + unit);
+				System.out.println("Requested Quantity: "+ reqqty);
+				System.out.println("Approved Quantity: " + apprqty);
+				System.out.println("Number of Requests: " + countDistReq);
+				
+			}
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}	
+		
+}
 
 
 	
