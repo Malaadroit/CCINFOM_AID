@@ -572,24 +572,41 @@ public class Member2 extends Member{
 		String description = null;
 		boolean hasInputted = false;
 		boolean isValidInput = false;
-		
-		while(!isValidInput)
+		boolean rowExists = true;
+		while(rowExists)
 		{
-			Helpers.TitleScreen();
-			System.out.println("Item Code: " + itemCode);
-			System.out.println("Item Name: " + itemName);
-			System.out.println("Item Category: " + itemCategory);
-			System.out.println("Item Unit: " + itemUnit + "\n");
-			Helpers.Bar();
-			if(hasInputted && !isValidInput)
+			
+		
+			while(!isValidInput)
 			{
-				System.out.println("Your item description is too long!");
+				Helpers.TitleScreen();
+				System.out.println("Item Code: " + itemCode);
+				System.out.println("Item Name: " + itemName);
+				System.out.println("Item Category: " + itemCategory);
+				System.out.println("Item Unit: " + itemUnit + "\n");
+				Helpers.Bar();
+				if(hasInputted && !isValidInput)
+				{
+					System.out.println("Your item description is too long!");
+					hasInputted = false;
+				}
+				System.out.println("Enter Item description (max of 240 characters, type -1 to exit): ");
+				description = scInput.nextLine();
+				hasInputted = true;
+				isValidInput = description.length() <= 240 || (description.equals("-1"));
+			}
+			
+			rowExists = searchRows("SELECT * FROM items where packspec = ?", conn, description);
+			
+			if(rowExists)
+			{
+				System.out.println("There already exists an exact description in the database!");
+				System.out.println("Press enter to redo the description: ");
+				scInput.nextLine();
+				isValidInput = false;
 				hasInputted = false;
 			}
-			System.out.println("Enter Item description (max of 240 characters, type -1 to exit): ");
-			description = scInput.nextLine();
-			hasInputted = true;
-			isValidInput = description.length() <= 240 || (description.equals("-1"));
+			
 		}
 		return description;
 	}
@@ -1055,7 +1072,6 @@ public class Member2 extends Member{
 	//End Search
 	
 	
-	
-	
 }
+
 
