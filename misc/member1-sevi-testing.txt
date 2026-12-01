@@ -1,0 +1,790 @@
+Test Script
+
+Test #1 - Barangay Creation
+[PASSED]
+
+C:\Users\learn\Downloads\Courses\CCINFOM\Project\CCINFOM_AID>java -cp .;mysql-connector-j-26.10.0.jar src/main/App.java
+Successfully connected!
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 1
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== CREATE REQUESTING UNIT ===
+Unit number: UNIT-TEST-001
+Unit name: Test Barangay
+Select unit type:
+[1] Barangay
+[2] EvacuationCenter
+[3] CommunityOrg
+Enter choice: 1
+Street address: Testing, Testing 1
+Barangay code: 0987
+Barangay name: Test Barangay
+City code: 1234
+City name: Test City
+Contact person: Oliver Works Smart
+Phone number (leave blank if none): 09171234567
+Registration date (YYYY-MM-DD): 2026-12-01
+Select unit status:
+[1] Active
+[2] OnHold
+[3] Inactive
+Enter choice: 1
+Barangay reference: BRGY-TEST-001
+Barangay chair: Lucius The Favorite
+Requesting unit created successfully!
+
+
+
+
+Test #2 - EvacuationCenter Creation
+[PASSED]
+
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 1
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== CREATE REQUESTING UNIT ===
+Unit number: UNIT-TEST-002
+Unit name: Test Evac Center
+Select unit type:
+[1] Barangay
+[2] EvacuationCenter
+[3] CommunityOrg
+Enter choice: 2
+Street address: Test Road, Testing 2
+Barangay code: 0987
+Barangay name: Test Barangay
+City code: 1234
+City name: Test City
+Contact person: Rice Ryce
+Phone number (leave blank if none): 09871234567
+Registration date (YYYY-MM-DD): 2026-12-01
+Select unit status:
+[1] Active
+[2] OnHold
+[3] Inactive
+Enter choice: 1
+Evacuation center ID: CENTER-TEST-001
+Maximum capacity: 500
+Parent barangay reference (brgyref): BRF-2022-0001
+Requesting unit created successfully!
+
+
+
+
+Test #3 - CommunityOrg Creation
+[PASSED]
+
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 1
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== CREATE REQUESTING UNIT ===
+Unit number: UNIT-TEST-003
+Unit name: Test Comm Org
+Select unit type:
+[1] Barangay
+[2] EvacuationCenter
+[3] CommunityOrg
+Enter choice: 3
+Street address: Test Avenue, Testing 3
+Barangay code: 0987
+Barangay name: Test Barangay
+City code: 1234
+City name: Test City
+Contact person: Moniclair Montgamery
+Phone number (leave blank if none): 09191234567
+Registration date (YYYY-MM-DD): 2026-12-01
+Select unit status:
+[1] Active
+[2] OnHold
+[3] Inactive
+Enter choice: 1
+Organization registration: ORG-TEST-001
+Representative authority: Board Resolution 001
+Requesting unit created successfully!
+
+
+
+
+Test #4 - PK Test
+[PASSED]
+
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 1
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== CREATE REQUESTING UNIT ===
+Unit number: UNIT-TEST-001
+Unit name: Verifying PK Test
+Select unit type:
+[1] Barangay
+[2] EvacuationCenter
+[3] CommunityOrg
+Enter choice: 1
+Street address: Street 1
+Barangay code: Barangay 0
+Barangay name: Brgy Smth
+City code: City Test
+City name: City Name
+Contact person: Me
+Phone number (leave blank if none):
+Registration date (YYYY-MM-DD): 2026-12-01
+Select unit status:
+[1] Active
+[2] OnHold
+[3] Inactive
+Enter choice: 1
+Could not create requesting unit: Duplicate entry 'UNIT-TEST-001' for key 'units.PRIMARY'
+
+
+
+
+Test #5 - Error Handling
+[PASSED]
+
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 1
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== CREATE REQUESTING UNIT ===
+Unit number: TEST-ERROR-001
+Unit name: Error
+Select unit type:
+[1] Barangay
+[2] EvacuationCenter
+[3] CommunityOrg
+Enter choice: 0
+Choice is outside the available range.
+Select unit type:
+[1] Barangay
+[2] EvacuationCenter
+[3] CommunityOrg
+Enter choice: 4
+Choice is outside the available range.
+Select unit type:
+[1] Barangay
+[2] EvacuationCenter
+[3] CommunityOrg
+Enter choice: abc
+Please enter an integer.
+Select unit type:
+[1] Barangay
+[2] EvacuationCenter
+[3] CommunityOrg
+Enter choice: 1
+Street address:
+
+
+
+
+Test #6 - Invalid Date
+[PASSED]
+
+=== CREATE REQUESTING UNIT ===
+Unit number: UNIT-TEST-00X
+Unit name: Test Evac Center V2
+Select unit type:
+[1] Barangay
+[2] EvacuationCenter
+[3] CommunityOrg
+Enter choice: 2
+Street address: Test Street, Test Block
+Barangay code: 0987
+Barangay name: Test Barangay
+City code: 1234
+City name: Test City
+Contact person: Mischa Na Sevi
+Phone number (leave blank if none):
+Registration date (YYYY-MM-DD): 2026-13-40
+Invalid date. Please use YYYY-MM-DD (example: 2026-12-01).
+
+
+
+
+Test #7 - Invalid Evac Center Capacity
+[PASSED]
+
+=== CREATE REQUESTING UNIT ===
+Unit number: UNIT-TEST-00X
+Unit name: Test Evac Center V2
+Select unit type:
+[1] Barangay
+[2] EvacuationCenter
+[3] CommunityOrg
+Enter choice: 2
+Street address: Test Street, Test Block
+Barangay code: 0987
+Barangay name: Test Barangay
+City code: 1234
+City name: Test City
+Contact person: Sevilla
+Phone number (leave blank if none): 2026-12-01
+Registration date (YYYY-MM-DD): 2026-12-01
+Select unit status:
+[1] Active
+[2] OnHold
+[3] Inactive
+Enter choice: 0
+Choice is outside the available range.
+Select unit status:
+[1] Active
+[2] OnHold
+[3] Inactive
+Enter choice: 2
+Evacuation center ID: ID-DELETE-001
+Maximum capacity: -10
+Please enter a number greater than zero.
+Maximum capacity: abc
+Please enter a valid whole number.
+Maximum capacity: 0
+Please enter a number greater than zero.
+Maximum capacity: 250
+Parent barangay reference (brgyref): BRF-2023-0001
+Requesting unit created successfully!
+
+
+
+
+Test #8 - Read
+[PASSED]
+
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 3
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== ALL REQUESTING UNITS ===
+....
+----------------------------------------
+Unit number: UNIT-TEST-001
+Unit name: Test Barangay
+Unit type: Barangay
+Address: Testing, Testing 1
+Barangay: Test Barangay (0987)
+City: Test City (1234)
+Contact person: Oliver Works Smart
+Phone: 09171234567
+Registration date: 2026-12-01
+Status: Active
+  Barangay reference: BRGY-TEST-001
+  Barangay chair: Lucius The Favorite
+
+----------------------------------------
+Unit number: UNIT-TEST-002
+Unit name: Test Evac Center
+Unit type: EvacuationCenter
+Address: Test Road, Testing 2
+Barangay: Test Barangay (0987)
+City: Test City (1234)
+Contact person: Rice Ryce
+Phone: 09871234567
+Registration date: 2026-12-01
+Status: Active
+  Center ID: CENTER-TEST-001
+  Capacity: 500
+  Parent barangay reference: BRF-2022-0001
+
+----------------------------------------
+Unit number: UNIT-TEST-003
+Unit name: Test Comm Org
+Unit type: CommunityOrg
+Address: Test Avenue, Testing 3
+Barangay: Test Barangay (0987)
+City: Test City (1234)
+Contact person: Moniclair Montgamery
+Phone: 09191234567
+Registration date: 2026-12-01
+Status: Active
+  Organization registration: ORG-TEST-001
+  Representative authority: Board Resolution 001
+
+----------------------------------------
+Unit number: UNIT-TEST-00X
+Unit name: Test Evac Center V2
+Unit type: EvacuationCenter
+Address: Test Street, Test Block
+Barangay: Test Barangay (0987)
+City: Test City (1234)
+Contact person: Sevilla
+Phone: 2026-12-01
+Registration date: 2026-12-01
+Status: OnHold
+  Center ID: ID-DELETE-001
+  Capacity: 250
+  Parent barangay reference: BRF-2023-0001
+
+Total units: 54
+
+
+
+
+Test #9 - Search (Unit Number)
+[PASSED]
+
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 2
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== SEARCH REQUESTING UNITS ===
+Enter unit number, unit name, barangay, city, type, or status: UNIT-TEST-001
+
+----------------------------------------
+Unit number: UNIT-TEST-001
+Unit name: Test Barangay
+Unit type: Barangay
+Address: Testing, Testing 1
+Barangay: Test Barangay (0987)
+City: Test City (1234)
+Contact person: Oliver Works Smart
+Phone: 09171234567
+Registration date: 2026-12-01
+Status: Active
+  Barangay reference: BRGY-TEST-001
+  Barangay chair: Lucius The Favorite
+
+Matching units: 1
+
+
+
+
+Test #10 - Search (Unit Name)
+[PASSED]
+
+=== SEARCH REQUESTING UNITS ===
+Enter unit number, unit name, barangay, city, type, or status: Test Evac Center
+
+----------------------------------------
+Unit number: UNIT-TEST-002
+Unit name: Test Evac Center
+Unit type: EvacuationCenter
+Address: Test Road, Testing 2
+Barangay: Test Barangay (0987)
+City: Test City (1234)
+Contact person: Rice Ryce
+Phone: 09871234567
+Registration date: 2026-12-01
+Status: Active
+  Center ID: CENTER-TEST-001
+  Capacity: 500
+  Parent barangay reference: BRF-2022-0001
+
+----------------------------------------
+Unit number: UNIT-TEST-00X
+Unit name: Test Evac Center V2
+Unit type: EvacuationCenter
+Address: Test Street, Test Block
+Barangay: Test Barangay (0987)
+City: Test City (1234)
+Contact person: Sevilla
+Phone: 2026-12-01
+Registration date: 2026-12-01
+Status: OnHold
+  Center ID: ID-DELETE-001
+  Capacity: 250
+  Parent barangay reference: BRF-2023-0001
+
+Matching units: 2
+
+
+
+
+Test #11 - Nonexistent Search
+[PASSED]
+
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 2
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== SEARCH REQUESTING UNITS ===
+Enter unit number, unit name, barangay, city, type, or status: UNIT-DOES-NOT-COMPUTE
+No matching requesting unit was found.
+
+
+
+
+Test #12 - All Test
+[PASSED]
+
+=== SEARCH REQUESTING UNITS ===
+Enter unit number, unit name, barangay, city, type, or status: Test
+
+----------------------------------------
+Unit number: UNIT-TEST-001
+Unit name: Test Barangay
+Unit type: Barangay
+Address: Testing, Testing 1
+Barangay: Test Barangay (0987)
+City: Test City (1234)
+Contact person: Oliver Works Smart
+Phone: 09171234567
+Registration date: 2026-12-01
+Status: Active
+  Barangay reference: BRGY-TEST-001
+  Barangay chair: Lucius The Favorite
+
+----------------------------------------
+Unit number: UNIT-TEST-002
+Unit name: Test Evac Center
+Unit type: EvacuationCenter
+Address: Test Road, Testing 2
+Barangay: Test Barangay (0987)
+City: Test City (1234)
+Contact person: Rice Ryce
+Phone: 09871234567
+Registration date: 2026-12-01
+Status: Active
+  Center ID: CENTER-TEST-001
+  Capacity: 500
+  Parent barangay reference: BRF-2022-0001
+
+----------------------------------------
+Unit number: UNIT-TEST-003
+Unit name: Test Comm Org
+Unit type: CommunityOrg
+Address: Test Avenue, Testing 3
+Barangay: Test Barangay (0987)
+City: Test City (1234)
+Contact person: Moniclair Montgamery
+Phone: 09191234567
+Registration date: 2026-12-01
+Status: Active
+  Organization registration: ORG-TEST-001
+  Representative authority: Board Resolution 001
+
+----------------------------------------
+Unit number: UNIT-TEST-00X
+Unit name: Test Evac Center V2
+Unit type: EvacuationCenter
+Address: Test Street, Test Block
+Barangay: Test Barangay (0987)
+City: Test City (1234)
+Contact person: Sevilla
+Phone: 2026-12-01
+Registration date: 2026-12-01
+Status: OnHold
+  Center ID: ID-DELETE-001
+  Capacity: 250
+  Parent barangay reference: BRF-2023-0001
+
+Matching units: 4
+
+
+
+
+Test #13 - Update Record
+[PASSED]
+
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 4
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== UPDATE REQUESTING UNIT ===
+Enter unit number to update: UNIT-TEST-00X
+New unit name: Update Test Unit
+New street address: Update Street, X Avenue
+New barangay code: 0124
+New barangay name: Update Barangay
+New city code: 1250
+New city name: Update City
+New contact person: Juan Dela Update
+New phone number (blank for none): 099999999
+New registration date (YYYY-MM-DD): 2026-12-01
+New unit status:
+[1] Active
+[2] OnHold
+[3] Inactive
+Enter choice: 1
+New evacuation center ID: EVAC-UPDT-00X
+New maximum capacity: 1000
+New parent barangay reference (brgyref): BRF-2023-0003
+Requesting unit updated successfully!
+
+====
+Verify:
+=== SEARCH REQUESTING UNITS ===
+Enter unit number, unit name, barangay, city, type, or status: update
+
+----------------------------------------
+Unit number: UNIT-TEST-00X
+Unit name: Update Test Unit
+Unit type: EvacuationCenter
+Address: Update Street, X Avenue
+Barangay: Update Barangay (0124)
+City: Update City (1250)
+Contact person: Juan Dela Update
+Phone: 099999999
+Registration date: 2026-12-01
+Status: Active
+  Center ID: EVAC-UPDT-00X
+  Capacity: 1000
+  Parent barangay reference: BRF-2023-0003
+
+
+Test #14 - Cancel Delete
+[PASSED]
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 5
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== DELETE REQUESTING UNIT ===
+Enter unit number to delete: UNIT-TEST-00X
+Are you sure you want to delete UNIT-TEST-00X?
+[1] Yes
+[2] No
+Enter choice: 2
+Deletion cancelled.
+
+====
+Verify:
+=== SEARCH REQUESTING UNITS ===
+Enter unit number, unit name, barangay, city, type, or status: update
+
+----------------------------------------
+Unit number: UNIT-TEST-00X
+Unit name: Update Test Unit
+Unit type: EvacuationCenter
+Address: Update Street, X Avenue
+Barangay: Update Barangay (0124)
+City: Update City (1250)
+Contact person: Juan Dela Update
+Phone: 099999999
+Registration date: 2026-12-01
+Status: Active
+  Center ID: EVAC-UPDT-00X
+  Capacity: 1000
+  Parent barangay reference: BRF-2023-0003
+
+Matching units: 1
+
+
+
+
+Test #15 - Delete Proper
+[PASSED]
+
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 5
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== DELETE REQUESTING UNIT ===
+Enter unit number to delete: UNIT-TEST-00X
+Are you sure you want to delete UNIT-TEST-00X?
+[1] Yes
+[2] No
+Enter choice: 1
+Requesting unit deleted successfully!
+
+====
+Verify:
+----AID Distribution System----
+[1] Create Record
+[2] Search Record
+[3] Read Record
+[4] Update Record
+[5] Delete Record
+[6] Report Generation
+[7] Exit
+-------------------------------
+Enter choice: 2
+----AID Distribution System----
+[1] items
+[2] units
+[3] requests
+[4] requestlines
+[5] distriblines
+[6] distributions
+[7] Go back
+-------------------------------
+Enter choice: 2
+
+=== SEARCH REQUESTING UNITS ===
+Enter unit number, unit name, barangay, city, type, or status: UNIT-TEST-00X
+No matching requesting unit was found.
