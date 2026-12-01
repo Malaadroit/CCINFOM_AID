@@ -14,11 +14,12 @@ public class Menu {
 	{
 		Helpers.TitleScreen();
 		System.out.println("[1] Create Record");
-		System.out.println("[2] Search/Read Record");
-		System.out.println("[3] Update Record");
-		System.out.println("[4] Delete Record");
-		System.out.println("[5] Report Generation");
-		System.out.println("[6] Exit");
+		System.out.println("[2] Search Record");
+		System.out.println("[3] Read Record");
+		System.out.println("[4] Update Record");
+		System.out.println("[5] Delete Record");
+		System.out.println("[6] Report Generation");
+		System.out.println("[7] Exit");
 		Helpers.Bar();
 	}
 	
@@ -60,7 +61,7 @@ public class Menu {
 		boolean isValid = false;
 		MODES chosenMode = null;
 		Scanner sc = new Scanner(System.in);
-		while(choiceMode != 6)
+		while(choiceMode != 7)
 		{
 			
 			while(!isValid)
@@ -77,7 +78,7 @@ public class Menu {
 					System.out.printf("Enter choice: ");
 					choiceMode = sc.nextInt();
 					hasInputted = true;
-					isValid = choiceMode >= 1 && choiceMode <= 6;
+					isValid = choiceMode >= 1 && choiceMode <= 7;
 				}
 				catch (Exception e)
 				{
@@ -93,7 +94,7 @@ public class Menu {
 			hasInputted = false;
 			isValid = false;
 			
-			if(choiceMode >= 1 && choiceMode <= 5)
+			if(choiceMode >= 1 && choiceMode <= 6)
 			{
 				
 				switch(choiceMode)
@@ -103,18 +104,22 @@ public class Menu {
 						CRUDSection.CRUDMode(chosenMode, conn, members);
 						break;
 					case 2:
-						chosenMode = MODES.READ;
+						chosenMode = MODES.SEARCH;
 						CRUDSection.CRUDMode(chosenMode, conn, members);
 						break;
 					case 3:
-						chosenMode = MODES.UPDATE;
+						chosenMode = MODES.READ;
 						CRUDSection.CRUDMode(chosenMode, conn, members);
 						break;
 					case 4:
-						chosenMode = MODES.DELETE;
+						chosenMode = MODES.UPDATE;
 						CRUDSection.CRUDMode(chosenMode, conn, members);
 						break;
 					case 5:
+						chosenMode = MODES.DELETE;
+						CRUDSection.CRUDMode(chosenMode, conn, members);
+						break;
+					case 6:
 						chosenMode = MODES.REPORT;
 						ReportSection.ReportSectionMode(conn, members);
 						break;
