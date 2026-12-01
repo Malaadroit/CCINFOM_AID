@@ -1,0 +1,532 @@
+================================================================================
+MEMBER 2 - CODE REVIEW & TECHNICAL SUGGESTIONS
+================================================================================
+
+Made By: Member 1
+For: Member 2
+(From Sevi, To Dale <3)
+
+Module:          Item Registration and Approved-Quantity Reporting
+Primary Table:   items
+Related Tables:  requestlines, requests
+Assigned Report: Report 2 - Approved Aid Quantities by Item
+
+--------------------------------------------------------------------------------
+1. EXISTING CODE ISSUES
+--------------------------------------------------------------------------------
+
+1.1. Incorrect Column Mapping in ReadRecord()
+--------------------------------------------------------------------------------
+Issue: The ResultSet column indexes do not match the variables being assigned.
+
+The current SELECT statement retrieves:
+  1. itemcode
+  2. itemname
+  3. category
+  4. unit
+  5. itemstat
+  6. regdate
+  7. packspec
+
+However, the Java implementation assigns positions 4, 5, and 6 incorrectly.
+
+Recommendation:
+  * Use column names instead of numeric indexes when retrieving ResultSet values.
+  * Ensure that the displayed values correspond to the correct database columns.
+
+Example:
+  String code = result.getString("itemcode");
+  String name = result.getString("itemname");
+  String category = result.getString("category");
+  String unit = result.getString("unit");
+  String itemState = result.getString("itemstat");
+  String date = result.getString("regdate");
+  String unitDesc = result.getString("packspec");
+
+1.2. Missing Item State in CreateRecord()
+--------------------------------------------------------------------------------
+Issue: The current INSERT statement does not explicitly include itemstat.
+
+Recommendation:
+  * Include item state in the registration process.
+  * Provide two valid options: Active and Discontinued.
+  * Alternatively, verify that the database default automatically assigns Active.
+  * Ensure that the saved state is displayed correctly in the item listing.
+
+1.3. Item Code Generation
+--------------------------------------------------------------------------------
+Issue: The current implementation uses:
+  SELECT MAX(itemcode) FROM items;
+
+Potential problems:
+  * Returns NULL when the table is empty.
+  * VARCHAR-based MAX() performs string comparison rather than numerical suffix
+    comparison.
+  * May generate duplicate codes when multiple users register items
+    simultaneously.
+
+Recommendation:
+  * Handle empty-table scenarios.
+  * Establish a consistent item-code format.
+  * Safely extract and increment the numerical suffix if retaining the current
+    approach.
+  * Enforce uniqueness through the primary-key constraint.
+  * Consider a database-managed sequence or concurrency-safe generation mechanism
+    if simultaneous registration is possible.
+
+1.4. Input Validation Issues
+--------------------------------------------------------------------------------
+getItemUnit():
+  * Current validation accepts A-G, but the menu only provides A-F.
+  * Correct the accepted range.
+
+getItemCategory() and getItemUnit():
+  * Empty input may cause an exception when charAt(0) is accessed.
+  * Check whether the input is empty before accessing individual characters.
+
+General recommendation:
+  * Validate input before processing it.
+  * Reject invalid menu selections.
+  * Handle empty and whitespace-only inputs.
+  * Display clear validation messages instead of allowing exceptions to terminate
+    the operation.
+
+1.5. Pack Specification Formatting
+--------------------------------------------------------------------------------
+Issue: The current implementation inserts a newline based on the first space in
+the description.
+
+Potential problems:
+  * NULL descriptions can cause a NullPointerException.
+  * Descriptions without spaces can cause an invalid index exception.
+  * The original description is unnecessarily modified for display.
+
+Recommendation:
+  * Display the specification directly.
+  * Use formatted output or a separate line for long descriptions.
+  * Handle NULL values safely.
+
+1.6. Scanner Management
+--------------------------------------------------------------------------------
+Issue: Multiple classes instantiate separate Scanner objects using System.in.
+
+Recommendation:
+  * Use one shared Scanner instance throughout the application.
+  * Pass the Scanner to methods or use a shared input utility.
+  * Avoid closing individual Scanner instances while other application
+    components still depend on System.in.
+
+--------------------------------------------------------------------------------
+2. DATABASE DESIGN CONSIDERATIONS
+--------------------------------------------------------------------------------
+
+2.1. Item Specification Consistency
+--------------------------------------------------------------------------------
+Observation: The items table represents standardized assistance-item
+specifications, not simply a list of goods.
+
+*Note: Credits to .md file format for tables
+
+
+Example:
+  Item Code | Item Name        | Unit | Pack Specification
+  ----------|------------------|------|-----------------------------------------
+  ITM-001   | Family Food Pack | Pack | Rice, canned goods, noodles
+  ITM-002   | Family Food Pack | Pack | Rice, canned goods, noodles, biscuits
+
+Although the item names are identical, their specifications differ.
+
+Recommendations:
+  * Assign different item codes to materially different specifications.
+  * Do not automatically merge items based on similar names.
+  * Preserve the original meaning of existing item records.
+  * Avoid silently changing specifications that are already referenced by
+    historical request or distribution records.
+
+2.2. Active vs. Discontinued vs. Deleted Items
+--------------------------------------------------------------------------------
+These states should have distinct meanings.
+
+  Action       | Meaning
+  -------------|--------------------------------------------------------------
+  Active       | Available for new requests
+  Discontinued | No longer available for new requests; historical records remain
+               | accessible
+  Delete       | Remove an erroneous registration only when deletion is
+               | permitted and no dependencies prevent it
+
+Recommendations:
+  * Prefer changing itemstat to Discontinued rather than deleting previously
+    used items.
+  * Prevent discontinued items from being selected for new requests.
+  * Retain discontinued items when displaying historical request and
+    distribution records.
+  * Prevent deletion when the item is referenced by requestlines.
+  * Avoid cascading deletion of historical request or distribution records.
+
+2.3. Category, Unit, and State Validation
+--------------------------------------------------------------------------------
+Ensure that Java validation and database ENUM definitions use consistent values.
+
+Category:
+  * FoodPack
+  * Hygiene
+  * Bedding
+  * Clothing
+  * Household
+
+Counting Unit:
+  * Pack
+  * Kit
+  * Piece
+  * Set
+  * Carton
+
+Item State:
+  * Active
+  * Discontinued
+
+Additional consideration:
+  Quantities with different counting units should not be aggregated into an
+  unexplained total.
+
+  For example:
+    * 10 Packs
+    * 20 Pieces
+    * 5 Cartons
+
+  These represent different counting units and should not simply be added
+  together.
+
+2.4. Pack Specification Normalization
+--------------------------------------------------------------------------------
+Observation: The current packspec field stores the description of one counted
+item.
+
+Recommendation:
+  * Keeping packspec within items is reasonable for the current project scope.
+  * Ensure descriptions are sufficiently detailed to distinguish different
+    specifications.
+  * Avoid introducing additional component or inventory tables unless
+    explicitly required by the case requirements.
+
+--------------------------------------------------------------------------------
+3. CRUD IMPLEMENTATION RECOMMENDATIONS
+--------------------------------------------------------------------------------
+
+3.1. CREATE - CreateRecord()
+--------------------------------------------------------------------------------
+Required information:
+  * itemcode
+  * itemname
+  * category
+  * unit
+  * packspec
+  * itemstat
+  * regdate
+
+Recommended implementation:
+  1. Generate a unique item code.
+  2. Request the item name.
+  3. Display category selection.
+  4. Display counting-unit selection.
+  5. Request pack specification.
+  6. Set or request item state.
+  7. Automatically generate the registration date.
+  8. Display a summary for confirmation.
+  9. Insert the record after confirmation.
+
+Validation:
+  * Required fields must not be empty.
+  * Category and unit must match permitted ENUM values.
+  * Item code must be unique.
+  * Input must respect database column length limits.
+
+3.2. READ - ReadRecord()
+--------------------------------------------------------------------------------
+Required displayed fields:
+  * Item Code
+  * Item Name
+  * Category
+  * Counting Unit
+  * Pack Specification
+  * Item State
+  * Registration Date
+
+Recommended SQL ordering:
+  SELECT
+      itemcode,
+      itemname,
+      category,
+      unit,
+      packspec,
+      itemstat,
+      regdate
+  FROM items
+  ORDER BY category, itemname, itemcode;
+
+Additional considerations:
+  * Display discontinued items when viewing the complete item registry.
+  * Clearly distinguish Active and Discontinued records.
+  * Display a no-records message when the table is empty.
+
+3.3. SEARCH - SearchRecord()
+--------------------------------------------------------------------------------
+Required search criteria:
+  1. Item Code
+  2. Item Name / Description
+  3. Category
+  4. Counting Unit
+  5. Item State
+
+Recommended CLI structure:
+  ========== SEARCH ITEMS ==========
+
+  [1] Search by Item Code
+  [2] Search by Item Name
+  [3] Search by Category
+  [4] Search by Unit
+  [5] Search by Item State
+  [6] Back
+
+  Enter choice:
+
+Additional considerations:
+  * Support partial matching for item names.
+  * Display all matching records.
+  * Include the full pack specification in the results.
+  * Allow users to select the exact item they intend to update.
+  * Display a clear message when no records match.
+
+3.4. UPDATE - UpdateRecord()
+--------------------------------------------------------------------------------
+Recommended implementation flow:
+  Enter Item Code
+        |
+  Retrieve Item Record
+        |
+  Display Existing Information
+        |
+  Select Field to Update
+        |
+  Enter New Value
+        |
+  Review Changes
+        |
+  Confirm Update
+        |
+  Execute UPDATE
+
+Possible editable fields:
+  * Item Name
+  * Category
+  * Counting Unit
+  * Pack Specification
+  * Item State
+
+Restrictions and considerations:
+  * Item code should remain unchanged during ordinary updates.
+  * Validate new values before executing UPDATE.
+  * Prevent updates that would silently change the meaning of historical
+    quantities.
+  * If a materially different specification is needed, register a new item code
+    and discontinue the old one.
+  * Use confirmation before saving changes.
+
+3.5. DELETE - DeleteRecord()
+--------------------------------------------------------------------------------
+Recommended implementation flow:
+  1. Request item code.
+  2. Retrieve the corresponding item.
+  3. Display item information.
+  4. Check for existing references in requestlines.
+  5. Reject deletion if dependencies exist.
+  6. Request deletion confirmation.
+  7. Execute DELETE if permitted.
+
+Dependency check:
+  SELECT COUNT(*)
+  FROM requestlines
+  WHERE itemcode = ?;
+
+Expected behavior:
+  * If the count is greater than zero, prevent deletion.
+  * If no references exist, allow deletion after confirmation.
+  * Do not delete related historical records through cascading deletion.
+  * Display an appropriate message when deletion is rejected.
+
+--------------------------------------------------------------------------------
+4. REPORT 2 - APPROVED AID QUANTITIES BY ITEM
+--------------------------------------------------------------------------------
+
+Purpose: Summarize the requested and approved quantities of assistance items
+within a selected decision period.
+
+4.1. Required Report Columns
+--------------------------------------------------------------------------------
+  Column            | Description
+  ------------------|---------------------------------------------------------
+  Item Code         | Item identifier
+  Item Name         | Registered item name
+  Unit              | Counting unit
+  Requested Qty     | Original quantity on approved request lines
+  Approved Qty      | Quantity approved on those lines
+  Request Count     | Number of distinct qualifying requests
+
+4.2. Required Filters
+--------------------------------------------------------------------------------
+  * Decision Start Date
+  * Decision End Date
+  * Optional Item Filter
+  * Optional Category Filter
+  * Optional Requesting-Unit Type Filter
+  * Optional Minimum Approved Quantity
+
+4.3. Database Relationships
+--------------------------------------------------------------------------------
+The report requires the following relationships:
+
+  items
+    |
+    | itemcode
+    |
+  requestlines
+    |
+    | req_no
+    |
+  requests
+
+4.4. SQL Requirements
+--------------------------------------------------------------------------------
+The report should:
+  * Include only requests with overall status Approved.
+  * Include only request lines with status Approved.
+  * Filter using the request's final decision timestamp (DECIDED).
+  * Sum requested quantities from approved lines only.
+  * Sum approved quantities from approved lines only.
+  * Count distinct requests using COUNT(DISTINCT r.req_no).
+  * Group results by item.
+  * Sort by approved quantity in descending order, followed by item code.
+
+Important: The date range should include both selected dates. For a DATETIME
+decision field, use the start date inclusively and the day after the end date as
+an exclusive upper boundary.
+
+4.5. Report Accuracy Considerations
+--------------------------------------------------------------------------------
+  * Do not include pending or rejected request lines.
+  * Do not include rejected requests.
+  * Do not count all original requested quantities when some lines were
+    rejected.
+  * Do not count request lines as equivalent to distinct requests.
+  * Avoid joins that multiply quantities when connecting to distribution tables.
+  * Do not interpret approved quantities as actual released or acknowledged
+    quantities.
+  * Do not treat this report as an inventory or stock-availability report.
+
+Core distinction: This report measures approved assistance, not actual
+fulfillment or distribution.
+
+--------------------------------------------------------------------------------
+5. CODE QUALITY RECOMMENDATIONS
+--------------------------------------------------------------------------------
+
+JDBC and SQL:
+  * Use PreparedStatement for parameterized queries.
+  * Use try-with-resources for PreparedStatement and ResultSet.
+  * Use transactions when multiple related database changes are required.
+  * Handle SQL exceptions with understandable user-facing messages.
+
+Input Handling:
+  * Use a shared Scanner instance.
+  * Validate inputs before database execution.
+  * Handle empty strings and invalid data types.
+  * Avoid allowing invalid inputs to terminate the CLI.
+
+Code Organization:
+  * Separate input collection from SQL execution where practical.
+  * Use reusable validation methods.
+  * Maintain consistent naming conventions.
+  * Rename finalize() to something more descriptive, such as
+    confirmItemDetails(), to avoid confusion with Java's historical
+    Object.finalize() method.
+
+--------------------------------------------------------------------------------
+6. SUGGESTED TEST CASES
+--------------------------------------------------------------------------------
+
+  Test ID | Scenario                      | Expected Result
+  --------|-------------------------------|-------------------------------------
+  M2-01   | Create valid item             | Successfully registered
+  M2-02   | Duplicate item code           | Rejected
+  M2-03   | Empty item name               | Rejected
+  M2-04   | Invalid category              | Rejected
+  M2-05   | Invalid counting unit         | Rejected
+  M2-06   | Empty specification           | Rejected
+  M2-07   | Read all items                | Correct column mapping
+  M2-08   | Search partial item name      | Matching records displayed
+  M2-09   | Search nonexistent item       | No-results message
+  M2-10   | Update item details           | Changes correctly saved
+  M2-11   | Discontinue existing item     | Historical records preserved
+  M2-12   | Delete unreferenced item      | Deletion succeeds
+  M2-13   | Delete referenced item        | Deletion rejected
+  M2-14   | Approved and rejected lines   | Only approved lines counted
+  M2-15   | Multiple distributions        | No quantity multiplication
+  M2-16   | No qualifying report records  | No-results message
+
+Additional report testing:
+  * Verify decision-date boundaries.
+  * Verify optional filters individually and in combination.
+  * Verify minimum approved quantity filtering.
+  * Verify distinct request counting.
+  * Verify that items with no qualifying approved requests are handled according
+    to the required report scope.
+
+--------------------------------------------------------------------------------
+7. IMPLEMENTATION PRIORITIES
+--------------------------------------------------------------------------------
+
+Priority 1 - Fix existing functionality:
+  * Correct ReadRecord() column mapping.
+  * Add item-state handling to CreateRecord().
+  * Fix item code generation.
+  * Correct category/unit input validation.
+  * Address Scanner management.
+
+Priority 2 - Complete CRUD:
+  * Implement Search.
+  * Implement Update.
+  * Implement Delete.
+  * Apply historical-record safeguards.
+
+Priority 3 - Implement Report 2:
+  * Implement date filtering.
+  * Add optional filters.
+  * Implement approved quantity aggregation.
+  * Verify distinct request counts and report ordering.
+
+Priority 4 - Integration and Testing:
+  * Test against actual request and request-line records.
+  * Coordinate with the member responsible for request management.
+  * Verify discontinued-item behavior.
+  * Validate report results against manually calculated SQL queries.
+
+--------------------------------------------------------------------------------
+8. OVERALL REVIEW
+--------------------------------------------------------------------------------
+
+The existing implementation provides a reasonable starting point, particularly
+its use of predefined category and counting-unit selections.
+
+However, several corrections and remaining implementations are necessary to meet
+the case requirements. The most important design consideration is preserving the
+meaning of an item's specification and counting unit throughout the request and
+distribution lifecycle.
+
+The items table is not merely a registry of goods. It establishes what one unit
+of requested and approved assistance represents. Maintaining this consistency is
+essential to the accuracy of historical records, approved-quantity reports, and
+subsequent distribution records.
+
+With love,
+Seb
